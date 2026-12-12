@@ -75,7 +75,9 @@
 
 .stage {
   transform-origin: 0 0;
-  will-change: transform;
+  /* No `will-change: transform` here: it makes the browser rasterize the diagram
+     once and stretch that bitmap when zooming, which blurs the text. Without it the
+     SVG is re-painted at each zoom level and stays crisp. */
 }
 
 /* Inline `code` inside node and edge labels */

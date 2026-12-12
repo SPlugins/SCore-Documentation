@@ -63,7 +63,8 @@ a.menu__link[href*="/executableitems/processes/import_itemstack_settings"],
 a.menu__link[href*="/executableitems/processes/processing_nbt_to_items"],
 a.menu__link[href*="/executableitems/processes/refreshing_variable_value_in_item_lore"],
 a.menu__link[href*="/executableitems/processes/string_to_ei_itemstack"],
-a.menu__link[href*="/executableitems/execution_flows/processing_dropping_and_picking_up_items"] {
+a.menu__link[href*="/executableitems/execution_flows/processing_dropping_and_picking_up_items"],
+a.menu__link[href*="/executableitems/execution_flows/events_handler"] {
   padding-left: 40px;
   background-repeat: no-repeat;
   background-size: 18px 18px;
@@ -86,6 +87,7 @@ a.menu__link[href*="/executableitems/processes/processing_nbt_to_items"] { backg
 a.menu__link[href*="/executableitems/processes/refreshing_variable_value_in_item_lore"] { background-image: url('/img/icons/executableitems/writable_book.png'); }
 a.menu__link[href*="/executableitems/processes/string_to_ei_itemstack"] { background-image: url('/img/icons/executableitems/string.png'); }
 a.menu__link[href*="/executableitems/execution_flows/processing_dropping_and_picking_up_items"] { background-image: url('/img/icons/executableitems/dropper.png'); }
+a.menu__link[href*="/executableitems/execution_flows/events_handler"] { background-image: url('/img/icons/executableitems/target.png'); }
 
 /* SCore sidebar icons (static/img/icons/score) */
 a.menu__link[href*="/docs/score/intro"],
@@ -95,9 +97,11 @@ a.menu__link[href*="/docs/score/code_inspection/block_commands/MINEINCUBE"],
 a.menu__link[href*="/docs/score/code_inspection/block_commands/PLANT_IN_SQUARE"],
 a.menu__link[href*="/docs/score/code_inspection/block_commands/SMELT"],
 a.menu__link[href*="/docs/score/code_inspection/player_commands/ABSORPTION"],
+a.menu__link[href*="/docs/score/code_inspection/player_commands/CANCEL_PICKUP"],
 a.menu__link[href*="/docs/score/code_inspection/player_commands/EQUIPMENT_VISUAL_REPLACE"],
 a.menu__link[href*="/docs/score/code_inspection/projectile_settings/HitSound"],
 a.menu__link[href*="/docs/score/code_inspection/variables/wheretofind"],
+a.menu__link[href*="/docs/score/execution_flows/events_handler"],
 a.menu__link[href*="/docs/score/execution_flows/opening_ei_editor"],
 a.menu__link[href*="/docs/score/execution_flows/parsing-placeholders"],
 a.menu__link[href*="/docs/score/execution_flows/processing_nbt_to_items"],
@@ -133,9 +137,11 @@ a.menu__link[href*="/docs/score/code_inspection/block_commands/MINEINCUBE"] { ba
 a.menu__link[href*="/docs/score/code_inspection/block_commands/PLANT_IN_SQUARE"] { background-image: url('/img/icons/score/wheat_seeds.png'); }
 a.menu__link[href*="/docs/score/code_inspection/block_commands/SMELT"] { background-image: url('/img/icons/score/furnace.png'); }
 a.menu__link[href*="/docs/score/code_inspection/player_commands/ABSORPTION"] { background-image: url('/img/icons/score/golden_apple.png'); }
+a.menu__link[href*="/docs/score/code_inspection/player_commands/CANCEL_PICKUP"] { background-image: url('/img/icons/score/barrier.png'); }
 a.menu__link[href*="/docs/score/code_inspection/player_commands/EQUIPMENT_VISUAL_REPLACE"] { background-image: url('/img/icons/score/diamond_chestplate.png'); }
 a.menu__link[href*="/docs/score/code_inspection/projectile_settings/HitSound"] { background-image: url('/img/icons/score/music_disc_cat.png'); }
 a.menu__link[href*="/docs/score/code_inspection/variables/wheretofind"] { background-image: url('/img/icons/score/compass.png'); }
+a.menu__link[href*="/docs/score/execution_flows/events_handler"] { background-image: url('/img/icons/score/target.png'); }
 a.menu__link[href*="/docs/score/execution_flows/opening_ei_editor"] { background-image: url('/img/icons/score/writable_book.png'); }
 a.menu__link[href*="/docs/score/execution_flows/parsing-placeholders"] { background-image: url('/img/icons/score/papi.png'); image-rendering: auto; }
 a.menu__link[href*="/docs/score/execution_flows/processing_nbt_to_items"] { background-image: url('/img/icons/score/name_tag.png'); }
@@ -209,6 +215,35 @@ a.menu__link[href*="/docs/score/plugin_internals/plugin_commands"] { background-
 
 .docusaurus-mermaid-container svg {
   margin: 0 auto;
+}
+
+/* Color legend swatches shown above flowcharts */
+.legend-swatch {
+  display: inline-block;
+  width: 2rem;
+  height: 1.1rem;
+  border: 2px solid;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* Start/end nodes are stadium-shaped in the diagrams */
+.legend-swatch--node {
+  border-width: 3px;
+  border-radius: 999px;
+}
+
+/* Don't clip label text that runs slightly past its measured box */
+.docusaurus-mermaid-container foreignObject {
+  overflow: visible;
+}
+
+/* Keep site-wide font size / line-height tweaks from leaking into diagram labels */
+.docusaurus-mermaid-container .nodeLabel,
+.docusaurus-mermaid-container .edgeLabel,
+.docusaurus-mermaid-container .cluster-label {
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .mermaid-block {

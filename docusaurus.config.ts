@@ -124,6 +124,17 @@ const config: Config = {
       mermaid: {
       options: {
         securityLevel: 'loose',
+        // Measure node text with the same font the page renders it in,
+        // otherwise the last characters of labels get clipped.
+        themeVariables: {
+          fontFamily:
+            'system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif',
+          fontSize: '14px',
+        },
+        flowchart: {
+          padding: 25,
+          wrappingWidth: 220,
+        },
       },
       },
     // Replace with your project's social card
